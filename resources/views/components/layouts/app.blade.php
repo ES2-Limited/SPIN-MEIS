@@ -74,8 +74,32 @@
                 <div class="px-2 mb-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Project Data</div>
                 <div class="space-y-0.5">
                     <a href="{{ route('project-data.river-basin') }}" class="block px-2.5 py-1.5 rounded-lg {{ request()->routeIs('project-data.river-basin') ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">River Basin</a>
-                    <a href="{{ route('project-data.procurement') }}" class="block px-2.5 py-1.5 rounded-lg {{ request()->routeIs('project-data.procurement') ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">Procurement</a>
-                    <a href="{{ route('project-data.awpb') }}" class="block px-2.5 py-1.5 rounded-lg {{ request()->routeIs('project-data.awpb') ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">Annual Work Plan &amp; Budget</a>
+
+                    @php $procOpen = request()->routeIs('project-data.procurement'); @endphp
+                    <div x-data="{ open: {{ $procOpen ? 'true' : 'false' }} }">
+                        <button type="button" @click="open = !open" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left {{ $procOpen ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">
+                            <span>Procurement</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 transition-transform" :class="open ? 'rotate-90' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+                        </button>
+                        <div x-show="open" x-cloak class="ml-4 mt-0.5 space-y-0.5 border-l border-slate-200 pl-2.5 text-xs">
+                            <a href="{{ route('project-data.procurement', ['category' => 'goods']) }}" class="block py-1 text-slate-600 hover:text-teal-700">Goods &amp; NCS</a>
+                            <a href="{{ route('project-data.procurement', ['category' => 'works']) }}" class="block py-1 text-slate-600 hover:text-teal-700">Works</a>
+                            <a href="{{ route('project-data.procurement', ['category' => 'consultancy']) }}" class="block py-1 text-slate-600 hover:text-teal-700">Consultancy</a>
+                            <a href="{{ route('project-data.procurement', ['category' => 'reports']) }}" class="block py-1 text-slate-600 hover:text-teal-700">Reports</a>
+                        </div>
+                    </div>
+
+                    @php $awpbOpen = request()->routeIs('project-data.awpb'); @endphp
+                    <div x-data="{ open: {{ $awpbOpen ? 'true' : 'false' }} }">
+                        <button type="button" @click="open = !open" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left {{ $awpbOpen ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">
+                            <span class="truncate">AWP&amp;B &amp; Finance</span>
+                            <svg class="w-3.5 h-3.5 shrink-0 transition-transform" :class="open ? 'rotate-90' : ''" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+                        </button>
+                        <div x-show="open" x-cloak class="ml-4 mt-0.5 space-y-0.5 border-l border-slate-200 pl-2.5 text-xs">
+                            <a href="{{ route('project-data.awpb', ['view' => 'activities']) }}" class="block py-1 text-slate-600 hover:text-teal-700">Activities &amp; Phasing</a>
+                            <a href="{{ route('project-data.awpb', ['view' => 'expenditure']) }}" class="block py-1 text-slate-600 hover:text-teal-700">Expenditure &amp; Absorption</a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
