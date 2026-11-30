@@ -10,7 +10,7 @@
     @endif
 
     <div class="flex flex-wrap gap-2">
-        @foreach(['iis_02' => 'IIS 02 · WUA Functionality', 'iis_04' => 'IIS 04 · Irrigated Area', 'iis_09' => 'IIS 09 · Fee Recovery', 'iis_10' => 'IIS 10 · O&M Contributions', 'iis_13' => 'IIS 13 · Cropping Intensity'] as $key => $label)
+        @foreach(['iis_02' => 'IIS 02 · WUA Functionality', 'iis_04' => 'IIS 04 · Irrigated Area', 'iis_09' => 'IIS 09 · Fee Recovery', 'iis_10' => 'IIS 10 · O&M Contributions', 'iis_13' => 'IIS 13 · Cropping Intensity', 'other_pad' => 'Other PAD Indicators'] as $key => $label)
             <button type="button" wire:click="selectForm('{{ $key }}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ $activeForm === $key ? 'bg-teal-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
                 {{ $label }}
             </button>
@@ -169,6 +169,41 @@
                     </div>
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 26 &amp; Rollup IR-2.5</button>
+            </form>
+        @elseif($activeForm === 'other_pad')
+            <form wire:submit="saveOtherPad" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>Other PAD &amp; Results Framework Indicators:</strong> Capture scheme-level values for any PDO, Intermediate Result (IR), or Project Management indicator not covered by the structured IIS 02–13 forms.
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                    <div class="md:col-span-2">
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Indicator</label>
+                        <select wire:model="otherIndicatorId" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="">Select indicator...</option>
+                            @foreach($indicators as $ind)
+                                <option value="{{ $ind->id }}">{{ $ind->code }} — {{ \Illuminate\Support\Str::limit($ind->name, 70) }} ({{ $ind->unit }})</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Quarter</label>
+                        <select wire:model="otherQuarter" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="1">Q1</option>
+                            <option value="2">Q2</option>
+                            <option value="3">Q3</option>
+                            <option value="4">Q4</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Reported Value</label>
+                        <input wire:model="otherValue" type="number" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Notes / Source Reference (Optional)</label>
+                    <input wire:model="otherNotes" type="text" placeholder="e.g. Q4 M&E field verification report" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                </div>
+                <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Indicator Entry</button>
             </form>
         @endif
     </div>
