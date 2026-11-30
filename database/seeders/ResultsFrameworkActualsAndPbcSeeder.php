@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Indicator;
 use App\Models\IndicatorCategory;
+use App\Models\IndicatorSubgroup;
 use App\Models\IndicatorTarget;
 use App\Models\IndicatorValue;
 use Illuminate\Database\Seeder;
@@ -17,7 +18,18 @@ class ResultsFrameworkActualsAndPbcSeeder extends Seeder
             return;
         }
 
-        // 1. Seed Performance Based Conditions (PBC 1 & PBC 2)
+        // 1. Seed Performance Based Conditions (PBC 1 & PBC 2) subgroup & indicators
+        $pbcSubgroup = IndicatorSubgroup::updateOrCreate(
+            [
+                'category_id' => $rfCategory->id,
+                'slug' => 'performance-based-conditions',
+            ],
+            [
+                'name' => 'Performance Based Conditions (PBC)',
+                'sort_order' => 3,
+            ]
+        );
+
         $pbcs = [
             [
                 'code' => 'PBC-1',
@@ -38,6 +50,7 @@ class ResultsFrameworkActualsAndPbcSeeder extends Seeder
                 ['code' => $pbc['code']],
                 [
                     'category_id' => $rfCategory->id,
+                    'subgroup_id' => $pbcSubgroup->id,
                     'name' => $pbc['name'],
                     'unit' => $pbc['unit'],
                     'polarity' => 'higher_is_better',
