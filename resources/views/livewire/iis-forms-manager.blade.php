@@ -10,9 +10,15 @@
     @endif
 
     <div class="flex flex-wrap gap-2">
-        @foreach(['iis_02' => 'IIS 02 · WUA Functionality', 'iis_04' => 'IIS 04 · Irrigated Area', 'iis_09' => 'IIS 09 · Fee Recovery', 'iis_10' => 'IIS 10 · O&M Contributions', 'iis_13' => 'IIS 13 · Cropping Intensity', 'other_pad' => 'Other IIS / PAD Indicators'] as $key => $label)
+        @foreach(['iis_02' => 'IIS 02 · WUA Functionality', 'iis_04' => 'IIS 04 · Irrigated Area', 'iis_09' => 'IIS 09 · Fee Recovery', 'iis_10' => 'IIS 10 · O&M Contributions', 'iis_13' => 'IIS 13 · Cropping Intensity'] as $key => $label)
             <button type="button" wire:click="selectForm('{{ $key }}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ $activeForm === $key ? 'bg-teal-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
                 {{ $label }}
+            </button>
+        @endforeach
+        @foreach($categories as $cat)
+            @php $catKey = 'cat_' . $cat->slug; @endphp
+            <button type="button" wire:click="selectForm('{{ $catKey }}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ $activeForm === $catKey ? 'bg-teal-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
+                {{ $cat->name }}
             </button>
         @endforeach
     </div>
@@ -170,10 +176,10 @@
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 26 &amp; Rollup IR-2.5</button>
             </form>
-        @elseif($activeForm === 'other_pad')
+        @elseif(str_starts_with($activeForm, 'cat_'))
             <form wire:submit="saveOtherPad" class="space-y-4 border-t border-slate-100 pt-4">
                 <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
-                    <strong>Other PAD &amp; Results Framework Indicators:</strong> Capture scheme-level values for any PDO, Intermediate Result (IR), or Project Management indicator not covered by the structured IIS 02–13 forms.
+                    <strong>{{ $activeCategory?->name ?? 'Category' }} Indicators:</strong> Capture scheme-level values for indicators in this category.
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div class="md:col-span-2">

@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Indicator;
+use App\Models\IndicatorCategory;
 use App\Models\IndicatorValue;
 use App\Models\RegisterEntry;
 use App\Models\Scheme;
@@ -289,9 +290,18 @@ class IisFormsManager extends Component
 
     public function render(): View
     {
+        $categories = IndicatorCategory::orderBy('sort_order')->get();
+        $activeCategorySlug = str_starts_with($this->activeForm, 'cat_') ? substr($this->activeForm, 4) : null;
+        $indicatorsQuery = Indicator::orderBy('code');
+        if ($activeCategorySlug) {
+            $indicatorsQuery->whereHas('category', fn ($q) => $q->where('slug', $activeCategorySlug));
+        }
+
         return view('livewire.iis-forms-manager', [
             'schemes' => Scheme::orderBy('name')->get(),
-            'indicators' => Indicator::orderBy('code')->get(),
+            'categories' => $categories,
+            'activeCategory' => $activeCategorySlug ? $categories->firstWhere('slug', $activeCategorySlug) : null,
+            'indicators' => $indicatorsQuery->get(),
             'entries' => RegisterEntry::where('register_type', $this->activeForm)->latest('id')->limit(20)->get(),
         ])->layout('components.layouts.app', ['title' => 'IIS Field Forms']);
     }
