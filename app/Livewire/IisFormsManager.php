@@ -64,6 +64,15 @@ class IisFormsManager extends Component
     // IIS 10 (Table 10.1)
     public float $contributionNgn = 0;
 
+    // Other PAD Indicators
+    public ?int $otherIndicatorId = null;
+
+    public float $otherValue = 0;
+
+    public int $otherQuarter = 4;
+
+    public string $otherNotes = '';
+
     public float $fxRate = 1500;
 
     // IIS 13 (Table 26)
@@ -216,17 +225,30 @@ class IisFormsManager extends Component
     {
         $this->validate([
             'schemeId' => ['required', 'exists:schemes,id'],
-            'otherIndicatorCode' => ['required', 'exists:indicators,code'],
-            'otherValue' => ['required', 'numeric'],
+            'year' => ['required', 'integer', 'min:2024', 'max:2031'],
+            'otherIndicatorId' => ['required', 'exists:indicators,id'],
+            'otherValue' => ['required', 'numeric', 'min:0'],
+            'otherQuarter' => ['required', 'integer', 'min:1', 'max:4'],
         ]);
 
-        $this->storeAndRollup('other_pad', $this->otherIndicatorCode, $this->otherIndicatorCode, [
-            'value' => $this->otherValue,
-            'notes' => $this->otherNotes,
-        ], $this->otherValue);
+        $indicator = Indicator::findOrFail($this->otherIndicatorId);
+
+        $this->storeAndRollup(
+            'other_pad',
+            $indicator->code,
+            "{$indicator->code}: {$this->otherValue} {$indicator->unit}",
+            [
+                'indicator_code' => $indicator->code,
+                'indicator_name' => $indicator->name,
+                'quarter' => $this->otherQuarter,
+                'value' => $this->otherValue,
+                'notes' => $this->otherNotes,
+            ],
+            $this->otherValue,
+        );
 
         $this->reset(['otherValue', 'otherNotes']);
-        session()->flash('status', "Saved {$this->otherIndicatorCode} Draft.");
+        session()->flash('status', "Saved {$indicator->code} ({$this->year} Q{$this->otherQuarter}).");
     }
 
     /**
@@ -273,6 +295,7 @@ class IisFormsManager extends Component
     {
         return view('livewire.iis-forms-manager', [
             'schemes' => Scheme::orderBy('name')->get(),
+            'indicators' => Indicator::orderBy('code')->get(),
             'entries' => RegisterEntry::where('register_type', $this->activeForm)->latest('id')->limit(20)->get(),
         ])->layout('components.layouts.app', ['title' => 'IIS Field Forms']);
     }
