@@ -84,6 +84,13 @@ class IisFormsManager extends Component
 
     public float $irrigatedHa = 0;
 
+    // Other PAD Indicators (Pattern A-D)
+    public string $otherIndicatorCode = 'PDO-1';
+
+    public float $otherValue = 0;
+
+    public string $otherNotes = '';
+
     public function mount(): void
     {
         $this->schemeId = Scheme::query()->value('id');

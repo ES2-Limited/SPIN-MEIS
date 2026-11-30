@@ -181,10 +181,19 @@ class IndicatorCatalogueImporter
             );
 
             if (isset($line['target_2025'])) {
-                IndicatorTarget::updateOrCreate(
-                    ['indicator_id' => $indicator->id, 'year' => 2025],
-                    ['target_value' => $line['target_2025']]
-                );
+                $targets = [
+                    2025 => $line['target_2025'],
+                    2026 => $line['target_2026'] ?? $line['target_2025'],
+                    2027 => $line['target_2027'] ?? $line['target_2025'],
+                    2028 => $line['target_2028'] ?? $line['target_2025'],
+                    2029 => $line['target_2029'] ?? $line['target_2025'],
+                ];
+                foreach ($targets as $yr => $val) {
+                    IndicatorTarget::updateOrCreate(
+                        ['indicator_id' => $indicator->id, 'year' => $yr],
+                        ['target_value' => $val]
+                    );
+                }
             }
         }
     }
