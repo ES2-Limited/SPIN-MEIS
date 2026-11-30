@@ -10,7 +10,7 @@
     @endif
 
     <div class="flex flex-wrap gap-2">
-        @foreach(['iis_02' => 'IIS 02 · WUA Functionality', 'iis_04' => 'IIS 04 · Irrigated Area', 'iis_09' => 'IIS 09 · Fee Recovery', 'iis_10' => 'IIS 10 · O&M Contributions', 'iis_13' => 'IIS 13 · Cropping Intensity'] as $key => $label)
+        @foreach(['iis_02' => 'IIS 02 · WUA Functionality', 'iis_04' => 'IIS 04 · Irrigated Area', 'iis_09' => 'IIS 09 · Fee Recovery', 'iis_10' => 'IIS 10 · O&M Contributions', 'iis_13' => 'IIS 13 · Cropping Intensity', 'other_pad' => 'Other PAD Indicators'] as $key => $label)
             <button type="button" wire:click="selectForm('{{ $key }}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold {{ $activeForm === $key ? 'bg-teal-700 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50' }}">
                 {{ $label }}
             </button>
@@ -169,6 +169,31 @@
                     </div>
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 26 &amp; Rollup IR-2.5</button>
+            </form>
+        @elseif($activeForm === 'other_pad')
+            <form wire:submit="saveOtherPad" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>Other PAD Indicators (Patterns A–D):</strong> Capture values for any remaining PAD indicator (e.g. PDO-1, PDO-4, PDO-5, IR-1.1–1.5, IR-2.3, IR-2.4, IR-3.1–3.3, IR-4.1, IR-4.2) and roll up as a Draft.
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Indicator Code</label>
+                        <select wire:model="otherIndicatorCode" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                            @foreach(['PDO-1','PDO-4','PDO-5','IR-1.1','IR-1.2','IR-1.3','IR-1.4','IR-1.5','IR-2.3','IR-2.4','IR-2.4-F','IR-2.4-Y','IR-3.1','IR-3.2','IR-3.3','IR-3.3-F','IR-3.3-Y','IR-4.1','IR-4.2'] as $code)
+                                <option value="{{ $code }}">{{ $code }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Value (Number / % / 1=Yes, 0=No)</label>
+                        <input wire:model="otherValue" type="number" step="any" placeholder="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Evidence / Notes</label>
+                        <input wire:model="otherNotes" type="text" placeholder="Optional note" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Indicator Draft</button>
             </form>
         @endif
     </div>

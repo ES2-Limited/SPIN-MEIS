@@ -75,6 +75,13 @@ class IisFormsManager extends Component
 
     public float $irrigatedHa = 0;
 
+    // Other PAD Indicators (Pattern A-D)
+    public string $otherIndicatorCode = 'PDO-1';
+
+    public float $otherValue = 0;
+
+    public string $otherNotes = '';
+
     public function mount(): void
     {
         $this->schemeId = Scheme::query()->value('id');
@@ -203,6 +210,23 @@ class IisFormsManager extends Component
 
         $this->reset(['dry1Ha', 'dry2Ha', 'wetHa', 'irrigatedHa']);
         session()->flash('status', "Saved IIS 13 (Table 26): {$ci}% cropping intensity.");
+    }
+
+    public function saveOtherPad(): void
+    {
+        $this->validate([
+            'schemeId' => ['required', 'exists:schemes,id'],
+            'otherIndicatorCode' => ['required', 'exists:indicators,code'],
+            'otherValue' => ['required', 'numeric'],
+        ]);
+
+        $this->storeAndRollup('other_pad', $this->otherIndicatorCode, $this->otherIndicatorCode, [
+            'value' => $this->otherValue,
+            'notes' => $this->otherNotes,
+        ], $this->otherValue);
+
+        $this->reset(['otherValue', 'otherNotes']);
+        session()->flash('status', "Saved {$this->otherIndicatorCode} Draft.");
     }
 
     /**
