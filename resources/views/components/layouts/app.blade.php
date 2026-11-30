@@ -69,7 +69,6 @@
                     @empty
                         <a href="{{ url('/categories/results-framework') }}" class="block px-2.5 py-1.5 rounded-lg hover:bg-slate-100 text-slate-600">Results Framework (PAD)</a>
                     @endforelse
-                    <a href="{{ route('impact-indicators') }}" class="block px-2.5 py-1.5 rounded-lg {{ request()->routeIs('impact-indicators') ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">Impact Indicators</a>
                 </div>
             </div>
 
