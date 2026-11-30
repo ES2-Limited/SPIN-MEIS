@@ -5,6 +5,7 @@ namespace App\Livewire;
 use App\Models\Indicator;
 use App\Models\IndicatorCategory;
 use App\Models\IndicatorValue;
+use Database\Seeders\ImpactIndicatorSeeder;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Url;
@@ -40,6 +41,10 @@ class CategoryPage extends Component
 
     public function mount(string $slug): void
     {
+        if ($slug === 'impact-indicators' && IndicatorCategory::where('slug', 'impact-indicators')->doesntExist()) {
+            app(ImpactIndicatorSeeder::class)->run();
+        }
+
         $this->category = IndicatorCategory::where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();

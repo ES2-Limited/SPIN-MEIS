@@ -21,10 +21,8 @@ Route::get('/indicators/{code}', IndicatorDetail::class)->name('indicators.show'
 Route::get('/uploads', FileUploadManager::class)->name('uploads.index');
 Route::get('/iis-forms', IisFormsManager::class)->name('iis-forms.index');
 
-Route::get('/impact-indicators', SectionPage::class)
-    ->defaults('title', 'Impact Indicators')
-    ->defaults('group', 'Indicator Categories')
-    ->defaults('description', '13 impact dimensions across baseline (2025), midline (2027), and endline (2029).')
+Route::get('/impact-indicators', CategoryPage::class)
+    ->defaults('slug', 'impact-indicators')
     ->name('impact-indicators');
 
 Route::prefix('project-data')->group(function () {
