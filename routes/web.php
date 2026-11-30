@@ -7,6 +7,7 @@ use App\Livewire\Admin\UsersManager;
 use App\Livewire\CategoryPage;
 use App\Livewire\Dashboard;
 use App\Livewire\FileUploadManager;
+use App\Livewire\IisFormsManager;
 use App\Livewire\IndicatorDetail;
 use App\Livewire\ReportsManager;
 use App\Livewire\RiverBasinRegister;
@@ -18,6 +19,7 @@ Route::get('/', Dashboard::class)->name('dashboard');
 Route::get('/categories/{slug}', CategoryPage::class)->name('categories.show');
 Route::get('/indicators/{code}', IndicatorDetail::class)->name('indicators.show');
 Route::get('/uploads', FileUploadManager::class)->name('uploads.index');
+Route::get('/iis-forms', IisFormsManager::class)->name('iis-forms.index');
 
 Route::get('/impact-indicators', SectionPage::class)
     ->defaults('title', 'Impact Indicators')

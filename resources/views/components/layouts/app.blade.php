@@ -31,6 +31,9 @@
                 <a href="{{ route('dashboard') }}" @if(request()->routeIs('dashboard')) aria-current="page" @endif class="flex items-center gap-2 px-2.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 {{ request()->routeIs('dashboard') ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">
                     <span>Dashboard</span>
                 </a>
+                <a href="{{ route('iis-forms.index') }}" @if(request()->routeIs('iis-forms.index')) aria-current="page" @endif class="flex items-center gap-2 px-2.5 py-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 {{ request()->routeIs('iis-forms.index') ? 'bg-teal-50 text-teal-700 font-semibold border-l-4 border-teal-700' : 'hover:bg-slate-100 text-slate-600' }}">
+                    <span>IIS Field Forms</span>
+                </a>
             </div>
 
             <div>
