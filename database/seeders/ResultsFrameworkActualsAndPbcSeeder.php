@@ -49,8 +49,6 @@ class ResultsFrameworkActualsAndPbcSeeder extends Seeder
                 IndicatorTarget::updateOrCreate(
                     [
                         'indicator_id' => $indicator->id,
-                        'owner_type' => 'national',
-                        'owner_id' => null,
                         'year' => $year,
                     ],
                     ['target_value' => $targetValue]
