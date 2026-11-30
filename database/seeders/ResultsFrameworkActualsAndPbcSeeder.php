@@ -1,0 +1,115 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Indicator;
+use App\Models\IndicatorCategory;
+use App\Models\IndicatorTarget;
+use App\Models\IndicatorValue;
+use Illuminate\Database\Seeder;
+
+class ResultsFrameworkActualsAndPbcSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $rfCategory = IndicatorCategory::where('slug', 'results-framework')->first();
+        if (! $rfCategory) {
+            return;
+        }
+
+        // 1. Seed Performance Based Conditions (PBC 1 & PBC 2)
+        $pbcs = [
+            [
+                'code' => 'PBC-1',
+                'name' => 'PBC 1: Safer operation of dams by dam owners and operators by practicing Dam Safety Guidelines approved and adopted by Project Steering Committee',
+                'unit' => 'USD',
+                'targets' => [2025 => 30000000, 2026 => 0, 2027 => 10000000, 2028 => 0, 2029 => 10000000],
+            ],
+            [
+                'code' => 'PBC-2',
+                'name' => 'PBC 2: Improved businesses and sector practices of FMP to plan for hydropower development, project modelling and financing strategies',
+                'unit' => 'USD',
+                'targets' => [2025 => 0, 2026 => 5000000, 2027 => 0, 2028 => 5000000, 2029 => 0],
+            ],
+        ];
+
+        foreach ($pbcs as $pbc) {
+            $indicator = Indicator::updateOrCreate(
+                ['code' => $pbc['code']],
+                [
+                    'category_id' => $rfCategory->id,
+                    'name' => $pbc['name'],
+                    'unit' => $pbc['unit'],
+                    'polarity' => 'higher_is_better',
+                    'frequency' => 'Annual',
+                ]
+            );
+
+            foreach ($pbc['targets'] as $year => $targetValue) {
+                IndicatorTarget::updateOrCreate(
+                    [
+                        'indicator_id' => $indicator->id,
+                        'owner_type' => 'national',
+                        'owner_id' => null,
+                        'year' => $year,
+                    ],
+                    ['target_value' => $targetValue]
+                );
+            }
+        }
+
+        // 2. Seed 2025 & 2026 Actuals from SPIN Updated Results Framework (15 Nov 2026)
+        $actuals = [
+            'PDO-1' => [2025 => 0, 2026 => 0],
+            'PDO-2' => [2025 => 0, 2026 => 0],
+            'PDO-3' => [2025 => 0, 2026 => 0],
+            'PDO-4' => [2025 => 0, 2026 => 0],
+            'PDO-5' => [2025 => 0, 2026 => 0],
+            'IR-1.1' => [2025 => 0, 2026 => 0],
+            'IR-1.2' => [2025 => 0, 2026 => 6],
+            'IR-1.3' => [2025 => 0, 2026 => 0],
+            'IR-2.1' => [2026 => 0],
+            'IR-2.2' => [2026 => 0],
+            'IR-2.3' => [2026 => 0],
+            'IR-2.4' => [2025 => 0, 2026 => 0],
+            'IR-2.4-F' => [2026 => 0],
+            'IR-2.4-Y' => [2026 => 0],
+            'IR-2.5' => [2025 => 0, 2026 => 0],
+            'IR-3.1' => [2025 => 0, 2026 => 0],
+            'IR-3.2' => [2026 => 36],
+            'IR-3.3' => [2026 => 0],
+            'IR-3.3-F' => [2026 => 0],
+            'IR-3.3-Y' => [2026 => 0],
+            'IR-4.1' => [2026 => 0],
+            'IR-4.2' => [2026 => 0],
+            'PBC-1' => [2025 => 0],
+            'PBC-2' => [2025 => 0, 2026 => 0],
+        ];
+
+        foreach ($actuals as $code => $years) {
+            $indicator = Indicator::where('code', $code)->first();
+            if (! $indicator) {
+                continue;
+            }
+
+            foreach ($years as $year => $value) {
+                IndicatorValue::updateOrCreate(
+                    [
+                        'indicator_id' => $indicator->id,
+                        'scheme_id' => null,
+                        'owner_type' => 'national',
+                        'owner_id' => null,
+                        'year' => $year,
+                        'quarter' => 4,
+                    ],
+                    [
+                        'value' => $value,
+                        'channel' => 'manual',
+                        'source' => 'results_framework_nov_2026',
+                        'status' => 'approved',
+                    ]
+                );
+            }
+        }
+    }
+}
