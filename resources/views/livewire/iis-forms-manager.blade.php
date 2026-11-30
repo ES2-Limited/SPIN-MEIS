@@ -38,63 +38,135 @@
         </div>
 
         @if($activeForm === 'iis_02')
-            <form wire:submit="saveIis02" class="space-y-3 border-t border-slate-100 pt-4">
+            <form wire:submit="saveIis02" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>IIS 02 — Form 10 (WUA Functionality Assessment):</strong> Captures the 9 PAD/IIS criteria (CAC registration, MOM devolution, ≥20% women on executive, ≥2 trainings ≥5 days, ≥50% literate, 3-signatory bank account, GA minutes, GA attendance &gt;80% Intake / &gt;70% Apex, and Apex audit). Auto-calculates functionality and rolls up to <strong>PDO-2</strong>.
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <input wire:model="wuaName" type="text" placeholder="WUA Name (e.g. Jakara Intake WUA 1)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <select wire:model="wuaLevel" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                        <option value="Intake">Intake / Sector WUA</option>
-                        <option value="Apex">Apex WUA</option>
-                    </select>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">WUA Name</label>
+                        <input wire:model="wuaName" type="text" placeholder="e.g. Jakara Intake WUA 1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">WUA Level</label>
+                        <select wire:model="wuaLevel" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                            <option value="Intake">Intake / Sector WUA (8 criteria)</option>
+                            <option value="Apex">Apex WUA (9 criteria incl. Audit)</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
-                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c1_cac"> C1 CAC Registered</label>
-                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c2_mom"> C2 MOM Signed</label>
-                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c6_bank"> C6 Bank (3 sign.)</label>
-                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c7_ga_minutes"> C7 GA Minutes</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c1_cac"> C1: CAC Registered</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c2_mom"> C2: MOM Devolution Signed</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c6_bank"> C6: Bank Account (3 sign.)</label>
+                    <label class="flex items-center gap-2"><input type="checkbox" wire:model="c7_ga_minutes"> C7: GA Minutes (last 12m)</label>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
-                    <input wire:model="execTotal" type="number" placeholder="Exec Total" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="execWomen" type="number" placeholder="Exec Women" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="execLiterate" type="number" placeholder="Exec Literate" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="qualifyingTrainings" type="number" placeholder="Trainings (>=5d)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="gaAttendancePct" type="number" step="0.1" placeholder="GA Attend %" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Exec Total</label>
+                        <input wire:model="execTotal" type="number" placeholder="e.g. 9" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Exec Women (≥20%)</label>
+                        <input wire:model="execWomen" type="number" placeholder="e.g. 2" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Exec Literate (≥50%)</label>
+                        <input wire:model="execLiterate" type="number" placeholder="e.g. 6" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Trainings (≥5d, ≥2)</label>
+                        <input wire:model="qualifyingTrainings" type="number" placeholder="e.g. 2" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">GA Attendance %</label>
+                        <input wire:model="gaAttendancePct" type="number" step="0.1" placeholder=">80% / >70%" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Form 10 &amp; Rollup PDO-2</button>
             </form>
         @elseif($activeForm === 'iis_04')
-            <form wire:submit="saveIis04" class="space-y-3 border-t border-slate-100 pt-4">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <input wire:model="sectorName" type="text" placeholder="Sector / Intake" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="newHa" type="number" step="0.01" placeholder="New (Ha)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="rehabHa" type="number" step="0.01" placeholder="Rehabilitated (Ha)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <form wire:submit="saveIis04" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>IIS 04 — Table 22 (Irrigated &amp; Drainage Area):</strong> Captures net hectares of new/converted and rehabilitated irrigation/drainage services per sector/intake. Only handed-over hectares count toward <strong>PDO-3</strong>.
                 </div>
-                <label class="flex items-center gap-2 text-xs"><input type="checkbox" wire:model="handedOver"> Handed over to farmers (counts toward PDO-3)</label>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Sector / Intake</label>
+                        <input wire:model="sectorName" type="text" placeholder="e.g. Sector 1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">New / Converted (Ha)</label>
+                        <input wire:model="newHa" type="number" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rehabilitated (Ha)</label>
+                        <input wire:model="rehabHa" type="number" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-xs"><input type="checkbox" wire:model="handedOver"> Handed over to farmers (FMWRS approved — counts toward PDO-3)</label>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 22 &amp; Rollup PDO-3</button>
             </form>
         @elseif($activeForm === 'iis_09')
-            <form wire:submit="saveIis09" class="space-y-3 border-t border-slate-100 pt-4">
+            <form wire:submit="saveIis09" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>IIS 09 — Table 28 (Irrigation Fee Recovery):</strong> Captures total amount billed and collected (NGN) per Unit WUA on a fiscal-year cash basis. Auto-calculates recovery rate % and rolls up to <strong>IR-2.1</strong>.
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <input wire:model="unitWuaName" type="text" placeholder="Unit WUA Name" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="billedNgn" type="number" step="0.01" placeholder="Amount Billed (NGN)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="collectedNgn" type="number" step="0.01" placeholder="Amount Collected (NGN)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Unit WUA Name</label>
+                        <input wire:model="unitWuaName" type="text" placeholder="e.g. Jakara U-14" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Amount Billed (NGN)</label>
+                        <input wire:model="billedNgn" type="number" step="0.01" placeholder="e.g. 1840000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Amount Collected (NGN)</label>
+                        <input wire:model="collectedNgn" type="number" step="0.01" placeholder="e.g. 1512000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 28 &amp; Rollup IR-2.1</button>
             </form>
         @elseif($activeForm === 'iis_10')
-            <form wire:submit="saveIis10" class="space-y-3 border-t border-slate-100 pt-4">
+            <form wire:submit="saveIis10" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>IIS 10 — Table 10.1 (WUA/Farmer O&amp;M Contributions):</strong> Captures monetary O&amp;M contributions in NGN and converts to USD using the CBN official rate on the transaction date. Rolls up to <strong>IR-2.2</strong>.
+                </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <input wire:model="contributionNgn" type="number" step="0.01" placeholder="O&M Contribution (NGN)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="fxRate" type="number" step="0.01" placeholder="CBN FX Rate (NGN/USD)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">O&amp;M Contribution (NGN)</label>
+                        <input wire:model="contributionNgn" type="number" step="0.01" placeholder="e.g. 1904500" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">CBN FX Rate (NGN per USD)</label>
+                        <input wire:model="fxRate" type="number" step="0.01" placeholder="e.g. 1500" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 10.1 &amp; Rollup IR-2.2</button>
             </form>
         @elseif($activeForm === 'iis_13')
-            <form wire:submit="saveIis13" class="space-y-3 border-t border-slate-100 pt-4">
+            <form wire:submit="saveIis13" class="space-y-4 border-t border-slate-100 pt-4">
+                <div class="rounded-lg bg-teal-50 border border-teal-100 p-3 text-xs text-teal-900">
+                    <strong>IIS 13 — Table 26 (Cropping Intensity):</strong> Captures harvested area across all cropping seasons (1st Dry, 2nd Dry, Wet) and physical irrigated area. Computes <code>(A+B+C)/D × 100</code> and rolls up to <strong>IR-2.5</strong>.
+                </div>
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                    <input wire:model="dry1Ha" type="number" step="0.01" placeholder="1st Dry (Ha)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="dry2Ha" type="number" step="0.01" placeholder="2nd Dry (Ha)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="wetHa" type="number" step="0.01" placeholder="Wet Season (Ha)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
-                    <input wire:model="irrigatedHa" type="number" step="0.01" placeholder="Irrigated Area (Ha)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">1st Dry Harvested (Ha)</label>
+                        <input wire:model="dry1Ha" type="number" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">2nd Dry Harvested (Ha)</label>
+                        <input wire:model="dry2Ha" type="number" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Wet Season Harvested (Ha)</label>
+                        <input wire:model="wetHa" type="number" step="0.01" placeholder="0.00" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Physical Irrigated Area (Ha)</label>
+                        <input wire:model="irrigatedHa" type="number" step="0.01" placeholder="> 0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
                 </div>
                 <button type="submit" class="bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg px-4 py-2 text-sm">Save Table 26 &amp; Rollup IR-2.5</button>
             </form>
